@@ -1,0 +1,25 @@
+[未使用import] src\aml\agent.py: ask, datetime
+[未使用import] src\aml\amlsim_eval.py: aml, re
+[未使用import] src\aml\nl_query.py: json, re
+[未使用import] industry_chain\src\icg\fetch_irm.py: akshare, pandas
+[未使用import] industry_chain\src\icg\fetch_moneyflow.py: cfg
+[未使用import] industry_chain\src\icg\fetch_prices.py: akshare
+[未使用import] industry_chain\src\icg\fetch_valuation.py: cfg
+[未使用import] industry_chain\src\icg\flow_forecast.py: cfg
+[未使用import] industry_chain\src\icg\research.py: cfg
+[未使用import] industry_chain\serve_portal.py: ANCHOR_COMPANIES, gate_state, load_rules, metric_label
+[未使用import] industry_chain\serve_review.py: cfg
+[未使用import] industry_chain\tools_eval_gen.py: re
+[未使用import] industry_chain\tools_quant_rel.py: numpy
+[重复代码块] 2 组（≥8 行完全重复）
+    serve_kb.py:400, serve_review.py:439
+    serve_kb.py:401, serve_review.py:440
+[状态机] 非法目标状态: 无
+[状态机] 不可达状态（冗余/死代码）: 无
+[状态机] 终态: ['CANCELLED', 'IGNORED', 'SUCCEEDED']
+[状态机] 自迁移: 无
+[配置] 使用但未声明默认值的键（回退硬编码缺省）: 无
+[配置] 声明但未被引用的键（潜在冗余配置）: ['flow._label', 'flow.pe_hist_keep', 'flow.weak_signal_pp', 'forecast._label', 'guardrail._label', 'priority._label', 'valuation._label']
+[台账] 重复结算日期: 无（共 3927 条历史）
+[规律库] 15 条，ID 重复: 无，类别合法: True
+[改名残留] KG-Palantir: ['industry_chain\\formal\\static_check.py']

@@ -1,0 +1,28 @@
+.env.local
+
+# === WB 及学生相关（不发布） ===
+Ref/
+Students/
+FinancialWB_V1.0.zip
+Ref+Fun+MockData.zip
+
+# === 闭源资产（数据与积累） ===
+industry_chain/data/
+industry_chain/kb_anchor/
+data/
+outputs/
+papers/
+
+# === 运行时产物与二进制 ===
+.venv/
+tools/cloudflared.exe
+*.log
+__pycache__/
+*.pyc
+.rustup/
+.cargo/
+.chrome-headless/
+.edge-headless/
+Ref*/target/
+index.html.tmp
+industry_chain/output/

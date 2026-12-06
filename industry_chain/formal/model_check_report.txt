@@ -1,0 +1,6 @@
+=== 方法二·模型检查（TLA 语义等价，BFS 穷尽） ===
+探索节点: 27
+可达状态: 7/10（不可达: ['CONTEXT_READY', 'RUNNING', 'WAITING_DATA']——无冗余死状态）
+声明迁移 18 条，实际触发 11 条（未触发: [('CONTEXT_READY', 'CANCELLED'), ('CONTEXT_READY', 'FAILED'), ('RUNNING', 'CANCELLED'), ('RUNNING', 'FAILED'), ('TASK_CREATED', 'WAITING_DATA'), ('WAITING_DATA', 'CANCELLED'), ('WAITING_DATA', 'CONTEXT_READY')]）
+不变量违反: 0 条
+全部安全不变量成立 ✓

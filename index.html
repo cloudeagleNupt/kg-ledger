@@ -1,0 +1,114 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>KG-Ledger · 总门户</title><style>
+*{box-sizing:border-box}
+body{font-family:"Microsoft YaHei","PingFang SC",sans-serif;margin:0;background:#eef1f6;color:#222}
+.topbar{background:linear-gradient(135deg,#154f8b,#0e3a68);color:#fff;padding:20px 0 16px}
+.topbar h1{margin:0;font-size:20px;letter-spacing:1px}
+.topbar .sub{color:#b9cee4;font-size:12px;margin-top:5px}
+.topbar .date{color:#dce8f5;font-size:12px;text-align:right}
+.notice{background:#fff8e6;border:1px solid #f0dfa8;color:#8a6d00;font-size:12px;
+padding:8px 14px;border-radius:8px;margin:16px 0 0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.row{display:flex;justify-content:space-between;align-items:flex-end}
+.section{margin:24px 0 12px;color:#154f8b;font-size:15px;font-weight:bold;
+border-left:4px solid #154f8b;padding-left:8px;letter-spacing:1px}
+.section.flow{color:#b71c1c;border-left-color:#b71c1c}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.card.wide{grid-column:span 2}
+.card{background:#fff;border:1px solid #e3e8ef;border-radius:10px;padding:16px;
+box-shadow:0 1px 3px rgba(20,40,80,.06)}
+.card h3{margin:0 0 10px;font-size:13px;color:#666;font-weight:normal}
+.big{font-size:28px;font-weight:700;color:#154f8b;line-height:1.1}
+.big small{font-size:13px;color:#999;font-weight:normal}
+a.btn{display:inline-block;margin:6px 6px 0 0;padding:5px 12px;border:1px solid #154f8b;border-radius:6px;
+color:#154f8b;text-decoration:none;font-size:12px}
+a.btn:hover{background:#154f8b;color:#fff}
+a.btn.solid{background:#154f8b;color:#fff}
+a.btn.solid:hover{background:#0e3a68}
+.muted{color:#888;font-size:12px}
+.inp{width:100px;padding:3px 6px;border:1px solid #cfd8e3;border-radius:4px;font-size:12px;font-family:inherit}
+.inp.wide{width:100%}
+button.btn{cursor:pointer;background:#154f8b;color:#fff;border:1px solid #154f8b;border-radius:6px;padding:5px 12px;font-size:12px;margin:8px 6px 0 0}
+button.btn.ghost{background:#fff;color:#666;border-color:#ccc}
+button.btn:hover{background:#0e3a68}
+button.btn.ghost:hover{background:#f0f2f6;color:#333}
+.mod{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;background:#fff3e0;color:#e65100;margin-left:6px}
+.alerts{max-height:96px;overflow-y:auto}
+.prod{display:flex;align-items:center;gap:10px;padding:9px 2px;border-bottom:1px solid #f0f2f6}
+.prod:last-child{border-bottom:none}
+.ptag{flex:none;display:inline-block;min-width:36px;text-align:center;padding:2px 0;
+border-radius:10px;color:#fff;font-size:11px}
+.prod a{color:#154f8b;text-decoration:none;font-size:13px;font-weight:bold}
+.prod a:hover{text-decoration:underline}
+.prod .fname{margin-left:auto;color:#aaa;font-size:11px;font-family:Consolas,monospace;white-space:nowrap}
+.foot{margin:28px 0 18px;color:#aaa;font-size:11px;text-align:center}
+table.tbl{border-collapse:collapse;width:100%;margin-top:8px}
+table.tbl td,table.tbl th{border:1px solid #e3e8ef;padding:4px 8px;font-size:12px;text-align:left}
+table.tbl th{background:#f0f4f9;color:#555;font-weight:normal}
+.up{color:#d32f2f;font-weight:bold}.down{color:#1e7e34;font-weight:bold}
+.chip{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;margin:2px 4px 2px 0}
+.flowhero{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.flowhero .num{font-size:30px;font-weight:700}
+.sel{margin:14px 0 2px;font-size:12px}
+.sel a{color:#154f8b;text-decoration:none;margin-right:10px}
+.sel a.cur{font-weight:bold;border-bottom:2px solid #154f8b;padding-bottom:2px}
+ul.lines{margin:8px 0 0;padding-left:18px}ul.lines li{font-size:13px;margin:4px 0;line-height:1.5}
+</style></head><body>
+<div class="topbar"><div class="wrap row">
+  <div><h1>KG-Ledger · 总门户</h1><div class="sub">产业图谱 / 研究服务 / 审核闭环 统一入口</div></div>
+  <div class="date">2026-12-06 Sunday</div>
+</div></div>
+<div class="wrap">
+<div class="section">工作台</div>
+
+<div class="card" style="margin-bottom:14px"><h3>当前标的</h3>
+<select id="stockSel" onchange="onStock()" style="padding:6px;font-size:13px;min-width:240px"><option value='999806' selected>示例新材（999806）</option><option value='000636'>风华高科（000636）</option><option value='000725'>京东方A（000725）</option><option value='000977'>浪潮信息（000977）</option><option value='001378'>德冠新材（001378）</option><option value='002156'>通富微电（002156）</option><option value='002185'>华天科技（002185）</option><option value='002371'>北方华创（002371）</option><option value='002463'>沪电股份（002463）</option><option value='002475'>立讯精密（002475）</option><option value='002585'>双星新材（002585）</option><option value='002837'>英维克（002837）</option><option value='002859'>洁美科技（002859）</option><option value='002916'>深南电路（002916）</option><option value='300308'>中际旭创（300308）</option><option value='300394'>天孚通信（300394）</option><option value='300408'>三环集团（300408）</option><option value='300502'>新易盛（300502）</option><option value='300566'>激智科技（300566）</option><option value='301018'>申菱环境（301018）</option><option value='301308'>江波龙（301308）</option><option value='600584'>长电科技（600584）</option><option value='601138'>工业富联（601138）</option><option value='603019'>中科曙光（603019）</option><option value='603681'>永冠新材（603681）</option><option value='603986'>兆易创新（603986）</option><option value='688012'>中微公司（688012）</option><option value='688041'>海光信息（688041）</option><option value='688120'>华海清科（688120）</option><option value='688126'>沪硅产业（688126）</option><option value='688256'>寒武纪（688256）</option><option value='688347'>华虹公司（688347）</option><option value='688981'>中芯国际（688981）</option></select>
+<span class="muted" style="margin-left:10px">「股价分析」与「产业链图谱」随选择联动；未建图谱的标的仅提供股价分析</span></div>
+<script>
+var GMAP = {"688347": ["anchor", "S688347"], "NVDA": ["anchor", "NVDA"], "688041": ["anchor", "S688041"], "688256": ["anchor", "S688256"], "301308": ["anchor", "S301308"], "603986": ["anchor", "S603986"], "300394": ["anchor", "S300394"], "301018": ["anchor", "S301018"], "688981": ["anchor", "S688981"], "688120": ["anchor", "S688120"], "002371": ["anchor", "S002371"], "688012": ["anchor", "S688012"], "688126": ["anchor", "S688126"], "002463": ["anchor", "S002463"], "002916": ["anchor", "S002916"], "002837": ["anchor", "S002837"], "300308": ["anchor", "S300308"], "300502": ["anchor", "S300502"], "600584": ["anchor", "S600584"], "002156": ["anchor", "S002156"], "002185": ["anchor", "S002185"], "601138": ["anchor", "S601138"], "000977": ["anchor", "S000977"], "603019": ["anchor", "S603019"], "002475": ["anchor", "S002475"], "001378": ["anchor", "S001378"], "000636": ["anchor", "S000636"], "300408": ["anchor", "S300408"], "002585": ["anchor", "S002585"], "002859": ["anchor", "S002859"], "300566": ["anchor", "S300566"], "603681": ["anchor", "S603681"], "999806": ["anchor", "S999806"], "000725": ["pool", "U000725"]};
+var KB_BASE = "http://127.0.0.1:8010/";
+function onStock() {
+  var t = document.getElementById('stockSel').value;
+  try { localStorage.setItem('kg_stock', t); } catch (e) {}
+  document.getElementById('stockGo').href = '/stock?ticker=' + t;
+  var kb = document.getElementById('kbGo');
+  var none = document.getElementById('kbNone');
+  var g = GMAP[t];
+  if (g) {
+    kb.style.display = ''; none.style.display = 'none';
+    kb.href = KB_BASE + '?store=' + g[0] + '&focus=' + encodeURIComponent(g[1]);
+  } else {
+    kb.style.display = 'none'; none.style.display = '';
+  }
+}
+window.addEventListener('load', function() {
+  try {
+    var saved = localStorage.getItem('kg_stock');
+    if (saved && document.querySelector('#stockSel option[value="' + saved + '"]')) {
+      document.getElementById('stockSel').value = saved;
+    }
+  } catch (e) {}
+  onStock();
+});
+</script>
+<div class="grid"><div class='card'><h3>股价分析</h3><p class='muted' style='min-height:32px;margin:6px 0'>全部监测 + 自选标的 · 资金面 / 技术面 / 基本面 · 资金流向为最高优先级</p><a class='btn solid' id='stockGo' href='http://127.0.0.1:8009/stock' target='_blank'>打开</a><a class='btn' href='/desk' target='_blank'>工作台</a></div><div class='card'><h3>产业链图谱</h3><p class='muted' style='min-height:32px;margin:6px 0'>标的自我中心网络 · 判断结果着色 · 图谱库/聚焦标的可切换</p><a class='btn solid' id='kbGo' href='http://127.0.0.1:8010/?store=anchor&focus=S999806' target='_blank'>打开</a><a class='btn' href='http://127.0.0.1:8009/comp' target='_blank'>对照表</a><span id='kbNone' class='muted' style='display:none'>图谱未覆盖（Phase 1 仅股价分析）</span></div><div class='card'><h3>模型配置</h3><p class='muted' style='min-height:32px;margin:6px 0'>估值推理 / 资金流规律 / 四象限分级 / 数字护栏 · 阈值集中配置 · 保存即时生效</p><a class='btn solid' href='http://127.0.0.1:8009/models' target='_blank'>打开</a><a class='btn' href='http://127.0.0.1:8009/rules' target='_blank'>规则全景</a><a class='btn' href='http://127.0.0.1:8009/patterns' target='_blank'>已验证规律</a></div><div class='card'><h3>自选股票池</h3><p class='muted' style='min-height:32px;margin:6px 0'>添加沪深 A 股标的 · 自动回填 300 天数据 · 次日晨跑接管每日跟踪</p><a class='btn solid' href='http://127.0.0.1:8009/pool' target='_blank'>打开</a></div><div class='card'><h3>研究审核台</h3><p class='muted' style='min-height:32px;margin:6px 0'>待审核简报队列 · 四象限排序 · 一键通过/驳回</p><a class='btn solid' href='http://127.0.0.1:8013/' target='_blank'>打开</a></div><div class='card'><h3>图谱查询服务</h3><p class='muted' style='min-height:32px;margin:6px 0'>I4/I5 只读接口（公告/指标/证据）</p><a class='btn solid' href='http://127.0.0.1:8012/api/announcements/EV-20261029-1225636931' target='_blank'>打开</a></div></div>
+<div class="section">运行状态</div>
+<div class="grid">
+    <div class="card"><h3>AI 算力链</h3>
+      <div class="big">528<small> 事件</small></div>
+      <div class="muted">判断 161 · 回测 366 · 今日新事件 0</div></div>
+    <div class="card"><h3>研究服务</h3>
+      <div class="big">10<small> 待审核</small></div>
+      <div class="muted">FAILED 9 · IGNORED 50 · WAITING_DATA 160 · WAITING_REVIEW 10</div></div>
+    <div class="card"><h3>系统自检</h3>
+      <div class="big" style="font-size:22px">自检</div>
+      <div class="muted">跑批健康 · 数据新鲜度 · 服务存活</div>
+      <a class="btn solid" href="/health" target="_blank">打开</a></div>
+    <div class="card wide"><h3>触发线告警</h3>
+      <div class="big">0<small> 今日</small></div>
+      <div class="muted">质押触发线 + 清单迁移即时告警</div>
+      <div class="alerts"><span class='muted'>今日暂无</span></div></div></div>
+<div class="section">最新产物</div>
+<div class='card'><h3>产物清单</h3><div class='prod'><span class='ptag' style='background:#b71c1c'>文案</span><a href='industry_chain/output/article_anchor_20261206.html' target='_blank'>示例新材每日可发布文案</a><span class='fname'>article_anchor_20261206.html · 12-06 07:13</span></div><div class='prod'><span class='ptag' style='background:#e65100'>简报</span><a href='industry_chain/output/media_anchor_20261206.md' target='_blank'>示例新材自媒体简报（脱敏）</a><span class='fname'>media_anchor_20261206.md · 12-06 07:13</span></div><div class='prod'><span class='ptag' style='background:#154f8b'>日报</span><a href='industry_chain/output/anchor_report_20261206.html' target='_blank'>示例新材锚点日报</a><span class='fname'>anchor_report_20261206.html · 12-06 07:12</span></div><div class='prod'><span class='ptag' style='background:#2e6da4'>日报</span><a href='industry_chain/output/daily_report_20261206.html' target='_blank'>AI 算力链日报</a><span class='fname'>daily_report_20261206.html · 12-06 06:57</span></div><div class='prod'><span class='ptag' style='background:#1e7e34'>周报</span><a href='industry_chain/output/weekly_review_20261031.md' target='_blank'>周度复盘</a><span class='fname'>weekly_review_20261031.md · 10-31 22:17</span></div></div>
+<div class="foot">KG-Ledger · serve_portal · 静态快照由每日流水线自动刷新（serve_portal.py --dump）</div>
+</div></body></html>
