@@ -1,6 +1,7 @@
-# KG-Ledger · 反洗钱/可疑交易识别系统
+# KG-Ledger · 本体驱动的合规与研究引擎
 
-面向企业合规场景的可疑交易监测系统，以 Palantir Foundry Ontology 架构为蓝本。
+**主系统：反洗钱/可疑交易识别** —— 面向企业合规场景的监测系统，以 Palantir Foundry Ontology 架构为蓝本。
+**子系统：产业链图谱投研（ICG）** —— 供应链图谱 / 事件入库 / 资金流向分析（`industry_chain/`，合成示例锚点，自带 README 与测试）。
 
 > **商业化定制 / 部署交付 / 规则库共建**：请联系 cloudeagle_bupt@sina.com
 **目标不是证明某种技术更强，而是回答企业反洗钱的三个现实问题**：
