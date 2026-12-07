@@ -17,7 +17,8 @@ from pathlib import Path
 PKG_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(PKG_ROOT / "src"))
 
-from icg.fetch_moneyflow import fetch_flow_sina  # noqa: E402
+from icg.data_providers import fetch_flow  # noqa: E402
+from icg.news_sentiment import enrich_flows  # noqa: E402
 
 
 def main() -> None:
@@ -30,17 +31,26 @@ def main() -> None:
     bak.write_text(path.read_text(encoding="utf-8"), encoding="utf-8")
     print(f"已备份 → {bak.name}")
     tickers = data["tickers"]
+    sentiment_path = PKG_ROOT / "data" / "news_sentiment.json"
+    sentiment_all = (json.loads(sentiment_path.read_text(encoding="utf-8"))
+                     if sentiment_path.is_file() else {})
     for tk in sorted(tickers):
         exch = "SH" if tk.startswith("6") else "SZ"
         try:
-            flows = fetch_flow_sina(tk, exch, num=num)
+            flows, source = fetch_flow(tk, exch, num=num)
             if flows:
                 old = {f["date"]: f for f in tickers[tk].get("flow", [])}
                 n0 = len(old)
                 for f in flows:
+                    if f["date"] in old:  # 已入库的 sina 天不被 fallback 覆盖（口径优先）
+                        continue
                     old[f["date"]] = f
-                tickers[tk]["flow"] = [old[d] for d in sorted(old)]
-                print(f"  {tk}: {n0} → {len(old)} 天（最早 {min(old)}）")
+                merged = [old[d] for d in sorted(old)]
+                enriched = enrich_flows(merged, sentiment_all.get(tk, {}))
+                tickers[tk]["flow"] = merged
+                tag = f"（fallback={source}）" if source != "sina" else ""
+                print(f"  {tk}: {n0} → {len(old)} 天（最早 {min(old)}）{tag}"
+                      f"{f' · 舆情{enriched}天' if enriched else ''}")
             time.sleep(0.3)
         except Exception as e:
             print(f"  {tk}: 失败 {e}")

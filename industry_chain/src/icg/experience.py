@@ -86,7 +86,7 @@ def _dip_volume(flows) -> int:
 
 
 def _turnover_dip(flows) -> int:
-    """E4 换手沉淀反转（2026-11-30 调研实证：示例新材高换手日 T+5 显著跑输低换手日，
+    """E4 换手沉淀反转（2026-11-30 调研实证：斯迪克高换手日 T+5 显著跑输低换手日，
     t=-2.3）：今日换手率 ≤3% → 看多 5 日；≥8% → 看空 5 日；其余弃权。
     预测目标为价格（price5），不走流向台账。"""
     to = flows[-1].get("turnover_pct")
@@ -99,8 +99,15 @@ def _turnover_dip(flows) -> int:
     return 0
 
 
+def _news_sentiment(flows) -> int:
+    """新闻舆情影子信号（news_sentiment.py enrich 进 flows 的 news_score 符号投票）。
+    无舆情数据弃权——与"舆情只做信号、不进事件图谱"的纪律一致。"""
+    from icg.news_sentiment import vote_from_flows
+    return vote_from_flows(flows)
+
+
 _SIGNAL_FNS = {"streak3": _streak3, "vol_breakout": _vol_breakout, "dip_volume": _dip_volume,
-               "turnover_dip": _turnover_dip}
+               "turnover_dip": _turnover_dip, "news_sentiment": _news_sentiment}
 
 
 def validate_price(flows: list[dict], fn, horizon: int = 5, min_hist: int = 15,

@@ -318,7 +318,8 @@ def build_page(out_base: str, stock_href: str = "/stock",
     stock_card = (f"<div class='card'><h3>股价分析</h3>"
                   f"<p class='muted' style='min-height:32px;margin:6px 0'>{_STOCK_DESC}</p>"
                   f"<a class='btn solid' id='stockGo' href='{stock_href}' target='_blank'>打开</a>"
-                  f"<a class='btn' href='/desk' target='_blank'>工作台</a></div>")
+                  f"<a class='btn' href='/desk' target='_blank'>工作台</a>"
+                  f"<a class='btn' href='/dashboard' target='_blank'>仪表盘</a></div>")
     kb_card = (f"<div class='card'><h3>产业链图谱</h3>"
                f"<p class='muted' style='min-height:32px;margin:6px 0'>{_KB_DESC}</p>"
                f"<a class='btn solid' id='kbGo' href='{kb_base}?store=anchor&focus=S999806' "
@@ -1690,6 +1691,83 @@ def dump_index(path: Path) -> None:
                                comp_href="http://127.0.0.1:8009/comp"), encoding="utf-8")
 
 
+def _dashboard_page(ticker: str) -> str:
+    """决策仪表盘：展示壳（评分/方向/点位/风险/催化/检查清单）+ 台账决策核。
+    每条判断挂来源与证据分级；弃权是合法输出；点位只给区间与触发条件。"""
+    from icg.dashboard import build_dashboard
+
+    d = build_dashboard(PKG_ROOT, ticker)
+    dirn = d["direction"]
+    big_prob = dirn["big_prob"]
+    big_txt = f"{big_prob * 100:.0f}%" if big_prob is not None else "—"
+    vote_rows = "".join(
+        f"<tr><td>{r['signal']}</td><td>{'流入' if r['vote'] > 0 else ('流出' if r['vote'] < 0 else '弃权')}</td>"
+        f"<td>{r['weight']:.2f}</td></tr>" for r in dirn["votes"])
+    vote_tbl = (f"<table class='tbl'><tr><th>信号</th><th>投票</th><th>权重</th></tr>{vote_rows}</table>"
+                if vote_rows else "")
+    abstain = (f"<div class='notice'>弃权理由：{dirn['abstain_reason']}</div>"
+               if dirn["abstain_reason"] else "")
+    parts = d["score_parts"]
+    parts_tbl = (f"<table class='tbl'><tr><th>评分构成</th><th>贡献</th></tr>"
+                 f"<tr><td>方向项（pending 得分）</td><td>{parts['direction']:+.1f}</td></tr>"
+                 f"<tr><td>台账项（命中率先验）</td><td>{parts['ledger']:+.1f}</td></tr>"
+                 f"<tr><td>资金项（当日主力幅度）</td><td>{parts['flow']:+.1f}</td></tr>"
+                 f"<tr><td>技术/市场项</td><td>{parts['tech']:+.1f}</td></tr></table>")
+    lv = d["levels"]
+    def _lv(label, key):
+        return f"<tr><td>{label}</td><td>{lv.get(key) if lv.get(key) is not None else '—'}</td></tr>"
+    lv_tbl = ("<table class='tbl'>" + _lv("现价", "close") + _lv("MA5（支撑/压力）", "ma5")
+              + _lv("MA20（趋势开关）", "ma20") + _lv("20 日低点", "low20")
+              + _lv("20 日高点", "high20") + _lv("大额 streak 末日（阻力）", "streak_end") + "</table>")
+    risk_rows = "".join(f"<li><span class='chip' style='background:#f0f4f9'>{r['tag']}</span> "
+                        f"{html.escape(r['text'])}</li>" for r in d["risks"])
+    cat_rows = "".join(
+        f"<li><span class='muted'>{c['date']}</span> {html.escape(c['text'][:40])}"
+        + (f" <a href='{html.escape(c['url'])}' target='_blank'>[源]</a>" if c["url"] else "")
+        + "</li>" for c in d["catalysts"])
+    ck_rows = "".join(f"<li>{html.escape(c)}</li>" for c in d["checklist"])
+    ld = d["ledger"]
+    hit_txt = (f"命中率 <b>{ld['hit_pct']}%</b>" if ld["hit_pct"] is not None else "尚无已验证记录")
+    abstain_rate = f" · 弃权率 {ld['abstain_rate']}%" if ld["abstain_rate"] is not None else ""
+    pat_txt = " · ".join(f"{k} {v}" for k, v in d["patterns"].items() if v)
+    regime_txt = {"trend": "趋势态", "revert": "回归态", "mixed": "混沌态"}.get(dirn["regime"], "—")
+    body = f"""
+<div class="grid">
+<div class="card"><h3>综合评分（确定性公式，可复算）</h3>
+  <div class="flowhero"><span class="num">{d['score']}</span><span class="muted">/100 · 基准 50 · 数据截至 {d['asof']}</span></div>
+  {parts_tbl}</div>
+<div class="card"><h3>次日流向判断（台账投票核）</h3>
+  <div class="flowhero"><span class="num">{dirn['label']}</span>
+  <span class="muted">得分 {dirn['score']:+.2f} · {regime_txt} · 大额概率 {big_txt}</span></div>
+  {abstain}{vote_tbl}</div>
+<div class="card"><h3>点位（区间+触发条件，不给裸单点）</h3>{lv_tbl}</div>
+<div class="card wide"><h3>风险（每条挂来源与证据分级）</h3>
+  <ul class="lines">{risk_rows or '<li class="muted">无触发</li>'}</ul></div>
+<div class="card"><h3>催化剂（图谱最近事件）</h3>
+  <ul class="lines">{cat_rows or '<li class="muted">近期无图谱事件</li>'}</ul></div>
+<div class="card"><h3>检查清单</h3><ul class="lines">{ck_rows}</ul></div>
+</div>
+<div class="card"><h3>决策核口径</h3><ul class="lines">
+<li>流向台账：{ld['n']} 条 · 出具 {ld['issued']} · 弃权 {ld['abstained']}（{hit_txt}{abstain_rate}）——
+"弃权率 {ld['abstain_rate']}%"是诚实性指标，不是缺陷。</li>
+<li>规律库：{pat_txt or '无'}；证伪条目留档防复用。</li>
+<li>评分公式：50 + 方向项(±20) + 台账项(命中率先验) + 资金项(±10) + 技术/市场项；
+无任何 LLM 自由判断参与。</li>
+<li>声明：条件频率统计，不构成投资建议；流向→股价通道已被证伪（P6），
+流向置信度高于价格。</li></ul></div>"""
+    return f"""<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>{html.escape(d['name'])} · 决策仪表盘 · KG-Ledger</title><style>{_CSS}</style></head><body>
+<div class="topbar"><div class="wrap row">
+  <div><h1>{html.escape(d['name'])}（{d['ticker']}）· 决策仪表盘</h1>
+  <div class="sub">展示壳 + 台账决策核 · 每条判断可考核 · 弃权合法</div></div>
+  <div class="date"><a href="/" style="color:#dce8f5">← 返回门户</a> ·
+  <a href="/stock?ticker={d['ticker']}" style="color:#dce8f5">完整分析页</a></div>
+</div></div>
+<div class="wrap">{body}
+<div class="foot">KG-Ledger · dashboard · 数据源见各条目来源标签 · 每次打开实时计算</div>
+</div></body></html>"""
+
+
 class Handler(BaseHTTPRequestHandler):
     def do_GET(self):
         u = urlparse(self.path)
@@ -1714,6 +1792,9 @@ class Handler(BaseHTTPRequestHandler):
             if u.path == "/pool":
                 qs = parse_qs(u.query)
                 return self._html(_pool_page((qs.get("msg") or [""])[0]))
+            if u.path == "/dashboard":
+                qs = parse_qs(u.query)
+                return self._html(_dashboard_page((qs.get("ticker") or ["300806"])[0]))
             if u.path.startswith("/output/"):
                 self._serve_output()
             else:
